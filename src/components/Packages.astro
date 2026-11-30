@@ -1,0 +1,67 @@
+---
+import { wa } from '../data/contact';
+const tiers = [
+  { n: 'Essential', f: 'A single event', items: ['Any design from the collection', 'Opener, music, venue map, countdown', 'Up to 8 photographs', 'One-tap WhatsApp RSVP', 'Live within 24 hours'] },
+  { n: 'Signature', f: 'Multi-day weddings', items: ['Everything in Essential', 'A page for each event, Haldi to Reception', 'Separate pages per guest group', 'Love-story timeline, up to 30 photographs', 'Custom colours and typography', 'Save-the-date teaser included'], hi: true },
+  { n: 'Bespoke', f: 'From a blank page', items: ['Original design and illustration', 'Custom animation sequence', 'Your own domain', 'Unlimited photographs and events', 'Guest-list management', 'Priority support'] },
+];
+---
+<section class="pk sec" id="packages">
+  <div class="wrap">
+    <header class="pk-head">
+      <p class="kicker" data-anim="rise">With compliments</p>
+      <h2 class="disp d2" data-anim="line">
+        <span class="ln"><span>One fee.</span></span>
+        <span class="ln"><span>No <em>subscriptions.</em></span></span>
+      </h2>
+      <p class="pk-note quiet" data-anim="rise" style="--d:100ms">Hosting, your own link, unlimited edits until the day and WhatsApp support are included in every package. Message us for current pricing.</p>
+    </header>
+
+    <div class="pk-tiers">
+      {tiers.map((t, i) => (
+        <article class:list={['tier', { hi: t.hi }]} data-anim="rise" style={`--d:${i * 90}ms`}>
+          <svg class="tier-orn" aria-hidden="true"><use href="#lotus"/></svg>
+          {t.hi && <p class="tier-tag">For the whole wedding week</p>}
+          <h3 class="disp tier-n">{t.n}</h3>
+          <p class="tier-f">{t.f}</p>
+          <ul class="tier-items">
+            {t.items.map((s) => <li>{s}</li>)}
+          </ul>
+          <a class:list={['btn', { ghost: !t.hi }]} href={wa(`Hi, I'm interested in the ${t.n} package.`)} target="_blank" rel="noopener"><span>Ask for the price</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pk-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.05rem; margin-bottom: clamp(2.25rem, 6vw, 4rem); }
+  .pk-note { max-width: 46ch; }
+  .pk-tiers { display: grid; gap: 1.25rem; }
+  .tier {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem;
+    padding: 3.25rem 1.5rem 1.75rem; background: var(--paper-3);
+    border-radius: 50% 50% 1.25rem 1.25rem / 4.5rem 4.5rem 1.25rem 1.25rem;
+    box-shadow: inset 0 0 0 1px var(--rule), 0 24px 44px -32px color-mix(in srgb, var(--maroon) 55%, transparent);
+  }
+  .tier::before { content: ""; position: absolute; inset: 7px; border-radius: inherit; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); pointer-events: none; }
+  .tier-orn { width: 2.4rem; height: 1.6rem; color: rgb(var(--marigold)); }
+  .tier-tag { font-size: .5625rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--maroon); background: var(--gold-2); padding: .35rem .8rem; border-radius: 999px; }
+  .tier-n { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .tier-f { font-size: .5625rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-55); margin-top: -.5rem; }
+  .tier-items { display: flex; flex-direction: column; gap: .5rem; flex: 1; margin-block: .4rem .6rem; }
+  .tier-items li { color: var(--ink-2); font-size: .95rem; }
+  .tier .btn { width: 100%; max-width: 18rem; }
+  .tier.hi { background: var(--maroon); color: var(--on-ink); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--maroon) 80%, transparent); }
+  .tier.hi::before { border-color: color-mix(in srgb, var(--gold-2) 50%, transparent); }
+  .tier.hi .tier-f { color: var(--on-ink-70); }
+  .tier.hi .tier-items li { color: var(--on-ink); }
+  .tier.hi .tier-orn { color: var(--gold-2); }
+  .tier.hi .btn { --bg: var(--gold-2); --fg: var(--maroon); --fill: var(--paper); }
+  .tier.hi .btn:hover { color: var(--maroon); }
+  @media (min-width: 900px) {
+    .pk-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: stretch; }
+    .tier { padding: 3.75rem 2rem 2.25rem; }
+    .tier.hi { translate: 0 -1rem; }
+  }
+</style>

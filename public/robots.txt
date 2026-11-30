@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /*.md
+
+Sitemap: https://invitationstudio.online/sitemap.xml

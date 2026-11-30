@@ -1,0 +1,46 @@
+---
+/* The toran: marigold strings swagged between mango-leaf knots, hung across
+   the top of the cover the way a doorway is dressed for a wedding. One swag is
+   drawn here and repeated; every flower sits on the same parabola. */
+const SW = 150;            // swag width
+const DROP = 26;           // how far the string sags
+const N = 11;              // flowers per swag
+const flowers = Array.from({ length: N }, (_, i) => {
+  const t = (i + 0.5) / N;
+  return { x: +(t * SW).toFixed(1), y: +(8 + 4 * DROP * t * (1 - t)).toFixed(1), k: i % 3 === 1 ? 'b' : 'a' };
+});
+const swags = Array.from({ length: 14 });
+---
+<div class="toran" aria-hidden="true">
+  {swags.map((_, j) => (
+    <svg class="swag" viewBox={`0 0 ${SW} 64`} style={`--j:${j}`}>
+      <path class="str" d={`M0 8 Q ${SW / 2} ${8 + 2 * DROP} ${SW} 8`} />
+      {flowers.map((f) => (
+        <g transform={`translate(${f.x} ${f.y})`}>
+          <circle class={`mg mg-${f.k}`} r="6.2" />
+          <circle class="mg-c" r="2" />
+        </g>
+      ))}
+      <path class="leaf" d="M0 6 C 6 14 6 26 0 36 C -6 26 -6 14 0 6Z" />
+      <path class="leaf l2" d="M0 6 C 9 12 12 22 10 31 C 3 25 0 15 0 6Z" />
+      <circle class="knot" cx="0" cy="7" r="4" />
+    </svg>
+  ))}
+</div>
+
+<style>
+  .toran {
+    position: absolute; z-index: 3; top: var(--toran-top, 0px); left: 50%; translate: -50% 0;
+    display: flex; width: max-content; pointer-events: none;
+  }
+  .swag { width: clamp(96px, 26vw, 150px); height: auto; overflow: visible; transform-origin: 50% 8%; animation: sway 6s var(--ease-io) infinite alternate; animation-delay: calc(var(--j) * -.45s); }
+  .swag .str { fill: none; stroke: rgb(var(--leaf) / .55); stroke-width: 1; }
+  .swag .mg { stroke-width: 2.4; stroke-dasharray: 1.6 1.4; }
+  .swag .mg-a { fill: rgb(var(--marigold)); stroke: color-mix(in srgb, rgb(var(--marigold)) 70%, var(--sindoor)); }
+  .swag .mg-b { fill: rgb(var(--saffron)); stroke: color-mix(in srgb, rgb(var(--saffron)) 75%, var(--sindoor)); }
+  .swag .mg-c { fill: color-mix(in srgb, var(--sindoor) 55%, transparent); }
+  .swag .leaf { fill: rgb(var(--leaf)); }
+  .swag .l2 { fill: rgb(var(--leaf) / .75); }
+  .swag .knot { fill: var(--sindoor); }
+  @keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+</style>

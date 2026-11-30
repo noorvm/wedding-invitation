@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Invitation Studio">
+  <rect width="64" height="64" rx="15" fill="#101014"/>
+  <path d="M32 9c1.6 14 14 26.4 30 29-16 2.6-28.4 15-30 29-1.6-14-14-26.4-30-29 16-2.6 28.4-15 30-29z"
+        transform="translate(32 32) scale(0.62) translate(-32 -32)" fill="#e8a8bd"/>
+</svg>

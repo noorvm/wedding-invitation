@@ -1,0 +1,64 @@
+---
+/* The order of the day — the process, set like an invitation's programme. */
+const steps: [string, string, string][] = [
+  ['I', 'You choose a design', 'Pick from the collection, or tell us what you have in mind and we start from a blank page.'],
+  ['II', 'You send your details', 'Names, dates, venues, photographs and a song — over WhatsApp. Nothing to fill in.'],
+  ['III', 'We set and build it', 'We write the copy, place the map, tune the colours and send you a private preview.'],
+  ['IV', 'Your link goes live', 'Approve it and it is yours to share — WhatsApp, Instagram, email, anywhere.'],
+];
+const times = ['Today', 'Today', 'This evening', 'Within 24 hours'];
+---
+<section class="order sec dark" id="order">
+  <div class="wrap">
+    <header class="order-head">
+      <p class="kicker" data-anim="rise">Order of the day</p>
+      <h2 class="disp d2" data-anim="line">
+        <span class="ln"><span>From first message</span></span>
+        <span class="ln"><span>to live link, <em>in a day.</em></span></span>
+      </h2>
+    </header>
+
+    <ol class="order-list">
+      {steps.map(([n, t, s], i) => (
+        <li class="step">
+          <hr data-anim="draw" style={`--d:${i * 60}ms`} />
+          <div class="step-in">
+            <span class="step-n serif" data-anim="rise" style={`--d:${i * 60}ms`}>{n}</span>
+            <div class="step-body">
+              <h3 class="serif step-t" data-anim="rise" style={`--d:${i * 60 + 40}ms`}>{t}</h3>
+              <p class="step-s quiet" data-anim="rise" style={`--d:${i * 60 + 80}ms`}>{s}</p>
+            </div>
+            <span class="step-when" data-anim="rise" style={`--d:${i * 60 + 120}ms`}>{times[i]}</span>
+          </div>
+        </li>
+      ))}
+      <li><hr data-anim="draw" /></li>
+    </ol>
+
+    <p class="order-note" data-anim="rise">
+      Send your details today and your invitation could be live by
+      <em class="serif" id="liveBy">tomorrow</em>. Bespoke designs take three to five days.
+    </p>
+  </div>
+</section>
+
+<style>
+  .order-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-bottom: clamp(2.5rem, 7vw, 4rem); }
+  .step-in { display: grid; grid-template-columns: 2.5rem 1fr; gap: .35rem 1rem; padding-block: 1.5rem; }
+  .step-n { grid-row: 1 / span 2; font-size: 1.15rem; letter-spacing: .04em; color: var(--on-ink-70); padding-top: .2rem; }
+  .step-t { font-size: clamp(1.35rem, 5.2vw, 2rem); line-height: 1.1; }
+  .step-s { margin-top: .45rem; max-width: 46ch; }
+  .step-when { grid-column: 2; font-size: .5625rem; letter-spacing: .22em; text-transform: uppercase; color: var(--on-ink-70); margin-top: .7rem; }
+  .order-note { margin-top: 2rem; text-align: center; color: var(--on-ink-70); font-size: .95rem; }
+  .order-note em { font-style: italic; color: var(--on-ink); }
+  @media (min-width: 900px) {
+    /* the programme reads across: four steps side by side, one rule above them */
+    .order-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+    .order-list > li:last-child { display: none; }
+    .step-in { grid-template-columns: 1fr; gap: .6rem; padding-block: 1.75rem 0; }
+    .step-n { grid-row: auto; font-size: 2.25rem; line-height: 1; color: var(--gold-2); padding-top: 0; }
+    .step-t { font-size: clamp(1.4rem, 1.8vw, 1.75rem); }
+    .step-when { grid-column: auto; margin-top: .4rem; order: -1; color: var(--gold-2); }
+    .order-note { margin-top: 3.5rem; font-size: 1rem; }
+  }
+</style>
