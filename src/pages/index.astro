@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Fan from '../components/Fan.astro';
+import Week from '../components/Week.astro';
+import Features from '../components/Features.astro';
+import Order from '../components/Order.astro';
+import Guestbook from '../components/Guestbook.astro';
+import Packages from '../components/Packages.astro';
+import Notes from '../components/Notes.astro';
+import Rsvp from '../components/Rsvp.astro';
+import Closing from '../components/Closing.astro';
+import { faq, packages, steps, SITE } from '../data/site';
+
+const graph = [
+  { '@type': 'FAQPage', '@id': SITE + '/#faq', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  {
+    '@type': 'Service', '@id': SITE + '/#service', name: 'Digital invitation websites and invitation videos', provider: { '@id': SITE + '/#studio' },
+    serviceType: 'Invitation design', areaServed: 'Worldwide',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Packages', itemListElement: packages.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${p.name} invitation website`, description: `${p.forWhat}. ${p.items.join('. ')}.` } })) },
+  },
+  { '@type': 'HowTo', '@id': SITE + '/#how', name: 'How to order a digital invitation website', step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) },
+];
+---
+<Base path="/" md="/index.md" graph={graph}>
+  <Nav />
+  <main>
+    {/* The page reads front to back like an invitation:
+        cover → the designs → the wedding week → why a link → programme →
+        kind words → what it costs → notes → RSVP → signed off. */}
+    <Hero />
+    <Marquee />
+    <Fan />
+    <Week />
+    <Features />
+    <Order />
+    <Guestbook />
+    <Packages />
+    <Notes />
+    <Rsvp />
+  </main>
+  <Closing />
+</Base>

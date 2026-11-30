@@ -1,0 +1,112 @@
+---
+/* The guestbook — kind words from couples, scrolled sideways.
+   Renders nothing unless src/data/testimonials.ts has entries. */
+import { testimonials } from '../data/testimonials';
+const anyDemo = testimonials.some((t) => t.demo);
+---
+{testimonials.length > 0 && (
+  <section class="gb sec" id="guestbook">
+    <div class="wrap gb-head">
+      <p class="kicker" data-anim="rise">The guestbook</p>
+      <h2 class="disp d2 gb-h" data-anim="line">
+        <span class="ln"><span>Kind words</span></span>
+        <span class="ln"><span>from <em>the families.</em></span></span>
+      </h2>
+      {anyDemo && (
+        <p class="gb-note" data-anim="rise" style="--d:80ms">
+          Sample words, shown while our first couples write theirs.
+        </p>
+      )}
+    </div>
+
+    <div class="gb-stage">
+      <div class="gb-rail" id="gbRail" data-hscroll tabindex="0" role="region" aria-label="What couples said — scroll sideways">
+        <div class="gb-pad" aria-hidden="true"></div>
+        {testimonials.map((t, i) => {
+          const Tag = t.href ? 'a' : 'figure';
+          return (
+            <Tag class="gb-card" data-anim="rise" style={`--d:${Math.min(i, 4) * 70}ms`} {...(t.href ? { href: t.href } : {})}>
+              <span class="gb-top">
+                <svg class="orn gb-orn" aria-hidden="true"><use href="#orn"/></svg>
+                {t.demo && <span class="gb-sample">Sample</span>}
+              </span>
+              <blockquote class="gb-quote serif">{t.quote}</blockquote>
+              <hr />
+              <figcaption class="gb-by">
+                <span class="gb-names serif">{t.names}</span>
+                <span class="gb-meta">{t.event} · {t.place}</span>
+                {t.design && <span class="gb-design">{t.design}</span>}
+                {t.href && <span class="lnk gb-link">See the invitation <svg class="ic"><use href="#ne"/></svg></span>}
+              </figcaption>
+            </Tag>
+          );
+        })}
+        <div class="gb-pad" aria-hidden="true"></div>
+      </div>
+
+      {testimonials.length > 1 && (
+        <>
+          <button class="gb-nav prev" id="gbPrev" aria-label="Previous"><svg><use href="#arrow"/></svg></button>
+          <button class="gb-nav next" id="gbNext" aria-label="Next"><svg><use href="#arrow"/></svg></button>
+        </>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .gb { overflow: clip; }
+  .gb-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-bottom: clamp(2rem, 6vw, 3.5rem); }
+
+  .gb-stage { position: relative; }
+  .gb-rail {
+    display: flex; align-items: stretch; gap: 1rem;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    padding-block: .25rem 1rem; scrollbar-width: none; cursor: grab;
+  }
+  .gb-rail::-webkit-scrollbar { display: none; }
+  .gb-rail.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .gb-rail:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  .gb-pad { flex: 0 0 calc(var(--gutter) - 1rem); min-width: 1px; }
+
+  .gb-card {
+    flex: 0 0 min(78vw, 22rem); scroll-snap-align: center;
+    display: flex; flex-direction: column; gap: 1rem;
+    padding: 1.6rem 1.5rem; border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--paper-3);
+    transition: border-color .4s var(--ease), transform .5s var(--ease);
+  }
+  a.gb-card:hover { border-color: var(--rule-2); transform: translateY(-3px); }
+  .gb-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .gb-orn { width: .95rem; height: .95rem; opacity: .5; }
+  .gb-sample { font-size: .5rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .5rem; }
+  .gb-note { font-size: .75rem; color: var(--ink-55); max-width: 40ch; text-wrap: balance; }
+  .gb-quote { font-size: clamp(1.15rem, 4.6vw, 1.45rem); line-height: 1.28; margin: 0; flex: 1; }
+  .gb-quote::before { content: '“'; }
+  .gb-quote::after { content: '”'; }
+  .gb-by { display: flex; flex-direction: column; gap: .25rem; }
+  .gb-names { font-size: 1.05rem; }
+  .gb-meta, .gb-design { font-size: .5625rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
+  .gb-link { margin-top: .5rem; align-self: flex-start; }
+
+  .gb-nav { display: none; }
+
+  @media (min-width: 900px) {
+    .gb-rail { gap: 1.5rem; padding-block: .5rem 1.5rem; scroll-snap-type: x proximity; }
+    .gb-pad { flex: 0 0 calc(var(--gutter) - 1.5rem); }
+    .gb-card { flex: 0 0 26rem; padding: 2.25rem 2rem; }
+    .gb-nav {
+      display: grid; place-items: center; position: absolute; top: auto; bottom: -3.25rem; z-index: 4;
+      width: 2.9rem; height: 2.9rem; border-radius: 999px; background: var(--paper);
+      box-shadow: 0 2px 6px rgba(16,16,20,.08), 0 14px 30px -12px rgba(16,16,20,.3);
+      transition: transform .35s var(--ease), opacity .35s;
+    }
+    .gb-nav svg { width: 1.1rem; height: 1.1rem; }
+    .gb-stage { margin-bottom: 3.75rem; }
+    .gb-nav.prev { left: auto; right: calc(var(--gutter) + 3.6rem); transform: scaleX(-1); }
+    .gb-nav.next { right: var(--gutter); transform: none; }
+    .gb-nav.prev:hover { transform: scaleX(-1) scale(1.06); }
+    .gb-nav.next:hover { transform: scale(1.06); }
+    .gb-nav[disabled] { opacity: .22; pointer-events: none; }
+  }
+</style>

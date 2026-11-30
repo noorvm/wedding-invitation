@@ -1,0 +1,270 @@
+/* ------------------------------------------------------------
+   Invitation Studio
+   The page is an invitation you scroll through: ivory card stock,
+   deep sindoor ink, marigold and a little gold. The invitation
+   designs supply the rest of the colour.
+   No framework, no animation library: CSS does the motion.
+   ------------------------------------------------------------ */
+:root {
+  --paper: #fbf5ec;
+  --paper-2: #f4eadb;
+  --paper-3: #fffcf7;
+  --ink: #26110f;
+  --ink-2: #4a2a24;
+  /* against --paper: 70 → 7.4:1, 55 → 5.3:1 */
+  --ink-70: rgba(38, 17, 15, 0.76);
+  --ink-55: rgba(38, 17, 15, 0.64);
+  --rule: rgba(38, 17, 15, 0.16);
+  --rule-2: rgba(38, 17, 15, 0.3);
+  /* The festive colours, as raw RGB triplets so they work at any alpha.
+     Used for the aura, ornaments, the toran and large display accents —
+     never for body text. */
+  --marigold: 236 151 39;
+  --saffron: 246 190 72;
+  --rose: 214 86 96;
+  --leaf: 74 110 58;
+  --gold: #b8892b;
+  --gold-2: #e3c27a;
+  --sindoor: #a3201c;      /* 6.9:1 on paper — safe for small text and marks */
+  --maroon: #4a0e17;       /* the deep sections */
+  --maroon-2: #6b1424;
+  --accent-ink: #a3201c;
+  --on-ink: #fbf5ec;
+  --on-ink-70: rgba(251, 245, 236, 0.78);
+  --on-ink-rule: rgba(251, 245, 236, 0.22);
+
+  --serif: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --gutter: 1.25rem;
+  --nav-h: 60px;
+}
+@media (min-width: 768px) { :root { --gutter: 2.5rem; --nav-h: 72px; } }
+@media (min-width: 1280px) { :root { --gutter: clamp(2.5rem, 4.5vw, 4.5rem); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+html { background: var(--paper); }
+body {
+  margin: 0; background: transparent; color: var(--ink);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+html.menu-open body { overflow: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+::selection { background: rgb(var(--saffron) / .55); color: var(--ink); }
+.dark ::selection { background: rgb(var(--marigold) / .5); color: var(--on-ink); }
+
+/* The aura: three warm clouds — marigold, rose, saffron — breathing. Sits
+   behind everything; deep sections paint over it, so contrast is untouched. */
+body::before {
+  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 18% 22%, rgb(var(--saffron) / .26), transparent 70%),
+    radial-gradient(34% 28% at 84% 16%, rgb(var(--rose) / .16), transparent 70%),
+    radial-gradient(42% 32% at 62% 88%, rgb(var(--marigold) / .2), transparent 70%);
+  filter: blur(22px);
+  animation: breathe 28s var(--ease-io) infinite alternate;
+  will-change: transform;
+}
+@keyframes breathe {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -3%, 0) scale(1.09); }
+}
+
+/* ---------- layout ---------- */
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+.sec { padding-block: clamp(4rem, 9vw, 6.5rem); position: relative; }
+.dark { background: var(--maroon); color: var(--on-ink); }
+.dark .kicker { color: var(--on-ink-70); }
+.dark .kicker::before, .dark .kicker::after { background: var(--on-ink-rule); }
+.dark .quiet { color: var(--on-ink-70); }
+.dark hr, .dark .hr { background: var(--on-ink-rule); }
+.dark .btn { --bg: var(--paper); --fg: var(--ink); --fill: var(--gold-2); }
+.dark .btn:hover { color: var(--ink); box-shadow: none; }
+.dark .orn { color: var(--gold-2); opacity: .9; }
+
+/* ---------- invitation typography ---------- */
+.serif { font-family: var(--serif); font-weight: 500; }
+.disp { font-family: var(--serif); font-weight: 500; line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+.disp em { font-style: italic; color: var(--sindoor); }
+.dark .disp em { color: var(--gold-2); }
+.d1 { font-size: clamp(2.9rem, 12vw, 7.5rem); }
+.d2 { font-size: clamp(2.25rem, 7.5vw, 4.75rem); }
+.d3 { font-size: clamp(1.6rem, 5.5vw, 2.5rem); line-height: 1.08; }
+.quiet { color: var(--ink-70); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* centred small-caps label with rules either side — the invitation voice */
+.kicker {
+  display: flex; align-items: center; gap: 0.85rem;
+  font-size: 0.625rem; letter-spacing: 0.34em; text-transform: uppercase;
+  font-weight: 500; color: var(--ink-55); white-space: nowrap;
+}
+.kicker::before, .kicker::after { content: ""; height: 1px; background: var(--rule); flex: 1 1 auto; min-width: 1.25rem; }
+.kicker.left { justify-content: flex-start; }
+.kicker.left::before { display: none; }
+.kicker.left::after { max-width: 4rem; }
+/* The longest kicker needs 364px on one line, so `nowrap` plus two 1.25rem
+   rules made the whole document scroll sideways below 364px — 22px of it at
+   320. Let the label wrap and tighten the tracking instead; the rules stay. */
+@media (max-width: 380px) {
+  .kicker { white-space: normal; text-align: center; text-wrap: balance; letter-spacing: 0.26em; }
+  .kicker::before, .kicker::after { min-width: 0.75rem; }
+}
+
+/* ornament */
+.orn { display: block; width: 1.1rem; height: 1.1rem; color: var(--accent-ink); opacity: .75; }
+.orn-row { display: flex; align-items: center; justify-content: center; gap: 0.7rem; }
+.orn-row i { display: block; width: clamp(2rem, 8vw, 4.5rem); height: 1px; background: var(--rule); }
+
+hr, .hr { height: 1px; background: var(--rule); border: 0; margin: 0; }
+
+/* ---------- motion (all of it) ---------- */
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes cueRun {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes sealGlow { 0%, 100% { opacity: .35; } 50% { opacity: .75; } }
+
+html.js [data-anim] { opacity: 0; }
+html.js [data-anim].in { opacity: 1; transition-delay: var(--d, 0ms); }
+
+html.js [data-anim="rise"] { transform: translate3d(0, 20px, 0); }
+html.js [data-anim="rise"].in { transform: none; transition: opacity .9s var(--ease), transform .9s var(--ease); }
+
+.ln { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+.ln > span { display: block; }
+html.js [data-anim="line"] { opacity: 1; }
+html.js [data-anim="line"] .ln > span { transform: translate3d(0, 110%, 0); }
+html.js [data-anim="line"].in .ln > span { transform: none; transition: transform 1.05s var(--ease); }
+html.js [data-anim="line"].in .ln:nth-child(2) > span { transition-delay: .08s; }
+html.js [data-anim="line"].in .ln:nth-child(3) > span { transition-delay: .16s; }
+
+html.js [data-anim="draw"] { opacity: 1; transform: scaleX(0); transform-origin: left; }
+html.js [data-anim="draw"].in { transform: scaleX(1); transition: transform 1.1s var(--ease); }
+html.js [data-anim="draw-c"] { opacity: 1; transform: scaleX(0); transform-origin: center; }
+html.js [data-anim="draw-c"].in { transform: scaleX(1); transition: transform 1.1s var(--ease); }
+
+html.js [data-anim="seal"] { transform: scale(.74) rotate(-12deg); }
+html.js [data-anim="seal"].in { transform: none; transition: opacity .7s var(--ease), transform 1.15s var(--ease); }
+
+/* petals thrown by the seal on the cover (motion.ts) */
+.burst {
+  position: fixed; z-index: 120; width: 10px; height: 13px; margin: -6px 0 0 -5px; pointer-events: none;
+  border-radius: 80% 0 80% 0; background: rgb(var(--marigold));
+  animation: burst 1.1s var(--ease) forwards;
+}
+.burst:nth-child(3n) { background: rgb(var(--rose)); }
+.burst:nth-child(3n + 1) { background: rgb(var(--saffron)); }
+@keyframes burst {
+  to { transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--r)); opacity: 0; }
+}
+
+/* ---------- buttons & links ---------- */
+.btn {
+  --bg: var(--sindoor); --fg: var(--paper); --fill: var(--maroon);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+  min-height: 3.25rem; padding: 0 1.6rem; border-radius: 999px;
+  background: var(--bg); color: var(--fg);
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+  overflow: hidden; isolation: isolate;
+  transition: color .5s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--fill); transform: translate3d(0, 101%, 0); transition: transform .55s var(--ease);
+}
+@media (hover: hover) {
+  .btn:hover::before { transform: none; }
+  .btn:hover { color: var(--paper); }
+  .btn.ghost:hover { color: var(--paper); box-shadow: none; }
+}
+.btn.ghost { --bg: transparent; --fg: var(--ink); --fill: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.btn.lg { min-height: 3.6rem; padding: 0 2rem; font-size: 0.82rem; }
+.btn .ic { width: 1em; height: 1em; transition: transform .5s var(--ease); }
+@media (hover: hover) { .btn:hover .ic { transform: translateX(.22em); } }
+
+.lnk {
+  position: relative; display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+  padding-bottom: 2px;
+}
+/* 19px of small uppercase is a 19px tap target, and .lnk carries the only
+   call to action in each package tier. Pad the box out to 46px and cancel it
+   with an equal negative margin so nothing on the page moves, then hold the
+   rule 2px under the text instead of at the bottom of the now-taller box. */
+.lnk { padding-block: 12px 15px; margin-block: -12px -15px; }
+.lnk::after { content: ""; position: absolute; left: 0; right: 0; bottom: 13px; height: 1px; background: currentColor; transform-origin: left; transition: transform .55s var(--ease); }
+@media (hover: hover) { .lnk:hover::after { transform: scaleX(0); transform-origin: right; } }
+.lnk .ic { width: .85em; height: .85em; transition: transform .5s var(--ease); }
+@media (hover: hover) { .lnk:hover .ic { transform: translate(.2em, -.2em); } }
+
+/* ---------- reduced motion: calm, not dead ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-anim] { transform: none !important; }
+  html.js [data-anim].in { transition: opacity .45s ease !important; }
+  html.js [data-anim="line"] .ln > span { transform: none !important; }
+  .marquee-track, .cue::after, .seal-glow, .toran, .petal { animation: none !important; }
+  body::before { animation: none !important; }
+  .btn::before, .btn .ic, .lnk::after { transition-duration: .12s !important; }
+}
+
+/* ---------- the inner pages (/templates/, /videos/) ----------
+   They are built from a few shared pieces — a big serif title, a lead, filter
+   chips, and a card that is one phone screen with a caption. */
+:root {
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-lead: clamp(1.2rem, 1.08rem + 0.6vw, 1.5rem);
+  --step-head: clamp(2.25rem, 7.5vw, 4.75rem);
+  --step-ask: clamp(3.4rem, 15vw, 9.5rem);
+  --step-vid: clamp(3rem, 13vw, 9.5rem);
+  --gap-sec: clamp(4.5rem, 12vw, 8.5rem);
+  --muted: var(--ink-70);
+  --surface: var(--paper-2);
+  --surface-2: #e9e6e0;
+  --field: var(--maroon); --field-ink: var(--on-ink); --field-muted: var(--on-ink-70);
+}
+.inner { padding-top: var(--nav-h); }
+.inner .h, .inner .top-h, .inner .how-t { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+.inner .h { font-size: var(--step-head); line-height: 0.98; }
+.lead { font-size: var(--step-lead); line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.soft { color: var(--ink-70); }
+.small { font-size: var(--step-small); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
+.field { background: var(--maroon); color: var(--on-ink); }
+.field .soft, .field .lead { color: var(--on-ink-70); }
+.field .btn { --bg: var(--paper); --fg: var(--ink); --fill: var(--gold-2); }
+.field .btn:hover { color: var(--ink); box-shadow: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--rule-2); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+  transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.chip[aria-pressed="true"] { background: var(--sindoor); color: var(--paper); box-shadow: none; }
+@media (hover: hover) { .chip:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 1px var(--ink); } }
+
+.screen { display: block; position: relative; aspect-ratio: 393 / 852; overflow: hidden; background: var(--g, var(--paper-2)); border-radius: clamp(14px, 2vw, 22px); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -22px rgba(16, 16, 20, .45); }
+.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s var(--ease); }
+@media (hover: hover) { a:hover > .screen img, a:focus-visible > .screen img { transform: scale(1.035); } }
+.card { display: flex; flex-direction: column; gap: .9rem; }
+.card[hidden] { display: none; }
+.card-t { display: block; font-family: var(--serif); font-size: var(--step-lead); line-height: 1.05; }
+.card-l { display: block; margin-top: .35rem; font-size: .625rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
+.btn > svg, .lnk > svg { width: 1em; height: 1em; flex: none; }
+@media (prefers-reduced-motion: reduce) { .screen img { transition-duration: .12s; } }

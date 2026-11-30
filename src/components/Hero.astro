@@ -1,0 +1,192 @@
+---
+import { templates, featured } from '../data/templates';
+import { wa } from '../data/contact';
+import Toran from './Toran.astro';
+
+/* Two real designs stand either side of the card on wide screens. */
+const side = ['hindu_vivah', 'muslim_nikah'].map((s) => templates.find((t) => t.slug === s)!);
+
+/* Petals drifting down behind the card: fixed positions, so the page renders
+   identically every time and with JavaScript off. */
+const petals = [
+  [6, 0, 11], [17, 3.2, 13], [29, 6.4, 10], [41, 1.6, 12], [55, 8.4, 14],
+  [66, 4.6, 11], [78, 2.1, 13], [89, 7.1, 12], [96, 5.3, 10], [48, 10.2, 13],
+];
+---
+<section class="hero" id="top" data-anim-now>
+  <Toran />
+
+  <div class="petals" aria-hidden="true">
+    {petals.map(([x, d, s]) => <i class="petal" style={`--x:${x}%;--dl:${d}s;--s:${s}s`}></i>)}
+  </div>
+
+  <div class="side" aria-hidden="true">
+    {side.map((t, i) => (
+      <span class={`side-phone s${i}`}>
+        <span class="side-screen" style={`--g:${t.ground}`}>
+          <img src={`/assets/cards/${t.slug}-sm.webp`} alt="" width="393" height="852" decoding="async" />
+        </span>
+      </span>
+    ))}
+  </div>
+
+  <div class="hero-in wrap">
+    <div class="invite" data-anim="rise">
+      <svg class="arch" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
+        <path class="arch-o" pathLength="1" d="M10 556 V190 C10 120 70 60 150 40 C175 33 190 20 200 6 C210 20 225 33 250 40 C330 60 390 120 390 190 V556 Z" />
+        <path class="arch-i" pathLength="1" d="M22 548 V196 C22 132 78 76 154 56 C178 50 192 38 200 26 C208 38 222 50 246 56 C322 76 378 132 378 196 V548 Z" />
+      </svg>
+
+      <div class="invite-in">
+        <button class="seal" type="button" id="seal" data-anim="seal" aria-label="Open the collection">
+          <svg class="seal-orn" aria-hidden="true"><use href="#lotus" /></svg>
+          <i class="seal-glow" aria-hidden="true"></i>
+        </button>
+
+        <p class="hero-hi" data-anim="rise" style="--d:60ms"><span lang="hi">शुभ आमंत्रण</span> · With joy, we invite you</p>
+
+        <h1 class="disp d1 hero-h" data-anim="line">
+          <span class="ln"><span>You are</span></span>
+          <span class="ln"><span><em>invited.</em></span></span>
+        </h1>
+
+        <p class="hero-lead" data-anim="rise" style="--d:160ms">
+          Invitation websites for Indian weddings, from the Mehendi to the Reception, and every celebration after.
+          One link, opened with a single tap on WhatsApp.
+        </p>
+
+        <dl class="hero-facts" data-anim="rise" style="--d:220ms">
+          <div><dt>Designs</dt><dd class="num" data-count={templates.length}>{templates.length}</dd></div>
+          <div><dt>Live within</dt><dd>24 hrs</dd></div>
+          <div><dt>To share</dt><dd>1 link</dd></div>
+        </dl>
+
+        <div class="hero-cta" data-anim="rise" style="--d:280ms">
+          <a class="btn" href="#collection" data-magnet><span>See {featured.length} Indian designs</span><svg class="ic"><use href="#arrow"/></svg></a>
+          <a class="lnk" href={wa("Hi Invitation Studio, I'd like to create an invitation.")} target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --toran-top: calc(var(--nav-h) - 10px);
+    position: relative; min-height: 100svh; overflow: clip;
+    display: flex; align-items: center;
+    padding-block: calc(var(--nav-h) + 1.6rem) 1.25rem;
+    background:
+      radial-gradient(90% 60% at 50% 38%, rgb(var(--saffron) / .2), transparent 70%),
+      radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / .7) 0%, transparent 62%);
+  }
+  .hero-in { width: 100%; display: flex; justify-content: center; position: relative; z-index: 2; }
+
+  /* ---------- petals ---------- */
+  .petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .petal {
+    position: absolute; top: -4%; left: var(--x); width: 9px; height: 12px;
+    border-radius: 80% 0 80% 0; background: rgb(var(--marigold) / .75);
+    animation: fall var(--s) linear infinite; animation-delay: calc(var(--dl) * -1);
+  }
+  .petal:nth-child(3n) { background: rgb(var(--rose) / .6); width: 7px; height: 10px; }
+  .petal:nth-child(4n) { background: rgb(var(--saffron) / .8); }
+  @keyframes fall {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    to { transform: translate3d(40px, 105vh, 0) rotate(540deg); opacity: .2; }
+  }
+
+  /* ---------- the card ---------- */
+  .invite {
+    position: relative; width: 100%; max-width: 30rem;
+    filter: drop-shadow(0 30px 40px color-mix(in srgb, var(--maroon) 16%, transparent)) drop-shadow(0 2px 4px color-mix(in srgb, var(--maroon) 8%, transparent));
+  }
+  .arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arch-o { fill: var(--paper-3); stroke: var(--gold); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .arch-i { fill: none; stroke: var(--gold); stroke-width: .8; stroke-opacity: .7; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.js .hero .invite.in .arch-i { animation: drawArch 2.2s var(--ease) .35s forwards; }
+  html:not(.js) .arch-i { stroke-dashoffset: 0; }
+  @keyframes drawArch { to { stroke-dashoffset: 0; } }
+
+  .invite-in {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: .75rem; padding: 3.4rem 1.6rem 1.9rem;
+  }
+
+  .seal {
+    position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--sindoor) 80%, rgb(var(--saffron))), var(--sindoor) 55%, var(--maroon-2));
+    box-shadow: inset 0 0 0 3px rgb(0 0 0 / .1), inset 0 0 0 5px rgb(255 255 255 / .12), 0 6px 14px -6px color-mix(in srgb, var(--maroon) 60%, transparent);
+    color: var(--gold-2); cursor: pointer;
+  }
+  .seal-orn { width: 62%; height: 62%; position: relative; z-index: 1; }
+  .seal-glow { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, rgb(var(--saffron) / .55), transparent 68%); animation: sealGlow 4.5s var(--ease-io) infinite; z-index: -1; }
+  @media (hover: hover) { .seal { transition: transform .5s var(--ease); } .seal:hover { transform: scale(1.06) rotate(-6deg); } }
+
+  .hero-hi { font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--sindoor); }
+  .hero-hi span { letter-spacing: .04em; font-size: .85rem; text-transform: none; }
+  .hero-h { font-size: clamp(3.1rem, 15vw, 6.4rem); line-height: .9; }
+  .hero-lead { font-size: .95rem; line-height: 1.5; max-width: 32ch; color: var(--ink-70); }
+
+  .hero-facts { display: flex; justify-content: center; gap: 1.5rem; padding-top: .75rem; border-top: 1px solid var(--rule); width: 100%; max-width: 20rem; }
+  .hero-facts > div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+  .hero-facts dt { font-size: .5625rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
+  .hero-facts dd { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; line-height: 1; color: var(--ink); }
+
+  .hero-cta { display: flex; flex-direction: column; align-items: center; gap: .85rem; width: 100%; margin-top: .25rem; }
+  .hero-cta .btn { width: 100%; max-width: 20rem; }
+
+  /* ---------- the two designs either side (wide screens) ---------- */
+  .side { display: none; }
+
+  /* Short viewports (small phones, browser chrome showing) */
+  @media (max-height: 700px) and (max-width: 899px) {
+    .hero { padding-block: calc(var(--nav-h) + 1.2rem) .75rem; }
+    .invite-in { gap: .55rem; padding: 2.9rem 1.3rem 1.4rem; }
+    .seal { width: 2.6rem; height: 2.6rem; }
+    .hero-h { font-size: clamp(2.8rem, 13.5vw, 4rem); }
+    .hero-lead { font-size: .875rem; line-height: 1.42; }
+    .hero-facts { padding-top: .55rem; }
+    .hero-facts dd { font-size: 1.25rem; }
+    .hero-cta { gap: .6rem; }
+    .hero-cta .btn { min-height: 3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-i { stroke-dashoffset: 0; }
+    html.js .hero .invite.in .arch-i { animation: none; }
+    .petal { top: auto; bottom: 8%; opacity: .5; }
+  }
+
+  @media (min-width: 900px) {
+    .hero { padding-block: calc(var(--nav-h) + 3.5rem) 2.5rem; }
+    .invite { max-width: 34rem; }
+    .invite-in { gap: 1.05rem; padding: 5rem 3.25rem 2.75rem; }
+    .seal { width: 3.9rem; height: 3.9rem; }
+    .hero-lead { font-size: 1.1rem; max-width: 34ch; }
+    .hero-facts { gap: 3rem; max-width: 24rem; }
+    .hero-facts dd { font-size: 1.75rem; }
+    .hero-cta { flex-direction: row; justify-content: center; gap: 2rem; }
+    .hero-cta .btn { width: auto; }
+
+    .side { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    /* Device chrome, not brand palette, as in Fan.astro. */
+    .side-phone {
+      --phone-frame: #2e2620; --phone-edge: #8a7a62;
+      --w: clamp(150px, 13vw, 210px);
+      /* A percentage padding would resolve against the whole hero, not the phone. */
+      position: absolute; top: 54%; width: var(--w);
+      padding: calc(var(--w) * .026); border-radius: 15.5%/7.36%;
+      background: linear-gradient(150deg, var(--phone-edge), var(--phone-frame) 22% 78%, var(--phone-edge));
+      box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--maroon) 45%, transparent);
+      animation: float 9s var(--ease-io) infinite alternate;
+    }
+    .side-screen { display: block; overflow: hidden; aspect-ratio: 393 / 852; border-radius: 13.5%/6.23%; background: var(--g); }
+    .side-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .s0 { left: max(2rem, calc(50% - 34rem)); translate: 0 -50%; rotate: -8deg; }
+    .s1 { right: max(2rem, calc(50% - 34rem)); translate: 0 -50%; rotate: 8deg; animation-delay: -4.5s; }
+    @keyframes float { from { transform: translateY(-10px); } to { transform: translateY(10px); } }
+  }
+  @media (min-width: 900px) and (prefers-reduced-motion: reduce) { .side-phone { animation: none; } }
+</style>

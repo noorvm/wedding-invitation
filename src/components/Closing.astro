@@ -1,0 +1,60 @@
+---
+/* The back of the card. */
+import { testimonials } from '../data/testimonials';
+const links: [string, string][] = [
+  ['/#collection', 'The collection'],
+  ['/templates/', 'All designs'],
+  ['/#week', 'Wedding week'],
+  ['/videos/', 'Videos'],
+  ['/#why', 'Why a link'],
+  ['/#order', 'How it works'],
+  ...(testimonials.length ? [['/#guestbook', 'Guestbook'] as [string, string]] : []),
+  ['/#packages', 'Packages'],
+  ['/#notes', 'Good to know'],
+  ['/nisamsumayya/', 'A live invitation'],
+];
+---
+<footer class="close">
+  <div class="wrap close-in">
+    <div class="close-top">
+      <p class="serif close-sign" data-anim="rise">
+        With love,<br /><em>Invitation Studio</em>
+      </p>
+      <svg class="orn close-mark" data-anim="rise" style="--d:80ms"><use href="#orn"/></svg>
+    </div>
+
+    <hr data-anim="draw" />
+
+    <nav class="close-links" aria-label="Sections">
+      {links.map(([href, label], i) => <a href={href} data-anim="rise" style={`--d:${i * 40}ms`}>{label}</a>)}
+    </nav>
+
+    <hr data-anim="draw" />
+
+    <div class="close-foot">
+      <p class="quiet" data-anim="rise">Vatakara, Kerala · serving worldwide</p>
+      <p class="quiet" data-anim="rise" style="--d:60ms">© <span id="year">2026</span> Invitation Studio</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .close { padding-block: clamp(3rem, 8vw, 5rem) calc(2rem + env(safe-area-inset-bottom)); }
+  .close-in { display: flex; flex-direction: column; gap: 1.75rem; }
+  .close-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+  .close-sign { font-size: clamp(1.6rem, 6.5vw, 2.6rem); line-height: 1.12; }
+  .close-sign em { font-style: italic; }
+  .close-mark { width: 1.35rem; height: 1.35rem; opacity: .9; flex: 0 0 auto; }
+  /* 16px rows on a 25px pitch: three rows of links you cannot reliably hit with
+     a thumb. Pad each to 44px and drop the row gap, so the rhythm is the tap
+     target rather than a gap between under-sized ones. */
+  .close-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block: -14px; }
+  .close-links a { padding-block: 14px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-55); transition: color .3s; }
+  .close-links a:hover { color: var(--ink); }
+  .close-foot { display: flex; flex-direction: column; gap: .35rem; font-size: .8125rem; }
+  @media (min-width: 900px) {
+    .close-in { gap: 2.25rem; }
+    .close-mark { width: 1.7rem; height: 1.7rem; }
+    .close-foot { flex-direction: row; justify-content: space-between; }
+  }
+</style>

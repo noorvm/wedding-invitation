@@ -1,0 +1,62 @@
+---
+/* "Good to know" — the notes page every invitation has. Native <details>. */
+import { faq as notes } from '../data/site';
+---
+<section class="notes sec" id="notes">
+  <div class="wrap notes-grid">
+    <header class="notes-head">
+      <p class="kicker left" data-anim="rise">Good to know</p>
+      <h2 class="disp d2" data-anim="line">
+        <span class="ln"><span>Everything</span></span>
+        <span class="ln"><span>people <em>ask.</em></span></span>
+      </h2>
+      <p class="quiet notes-sub" data-anim="rise" style="--d:100ms">Anything else, message us — we usually reply within the hour.</p>
+    </header>
+
+    <div class="notes-list" data-anim="rise">
+      {notes.map(([q, a], i) => (
+        <details data-note open={i === 0}>
+          <summary>
+            <span class="note-n num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="note-q serif">{q}</span>
+            <span class="note-i" aria-hidden="true"></span>
+          </summary>
+          <div class="note-a"><div><p class="quiet">{a}</p></div></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .notes-grid { display: flex; flex-direction: column; gap: 2.25rem; }
+  .notes-head { display: flex; flex-direction: column; gap: 1.05rem; }
+  .notes-sub { max-width: 32ch; }
+  .notes-list { border-top: 1px solid var(--rule); }
+
+  details { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2rem 1fr 1.5rem; align-items: baseline; gap: .7rem; padding-block: 1.1rem; min-height: 3.2rem; }
+  summary::-webkit-details-marker { display: none; }
+  .note-n { font-size: .5625rem; letter-spacing: .2em; color: var(--ink-55); }
+  .note-q { font-size: clamp(1.15rem, 4.6vw, 1.6rem); line-height: 1.18; transition: opacity .35s; }
+  @media (hover: hover) { summary:hover .note-q { opacity: .62; } }
+  .note-i { position: relative; width: 1.4rem; height: 1.4rem; align-self: center; }
+  .note-i::before, .note-i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1px; background: currentColor; transform: translate(-50%, -50%); transition: transform .45s var(--ease); }
+  .note-i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open]:not(.closing) .note-i::after { transform: translate(-50%, -50%) rotate(0); }
+
+  /* grid-rows trick: animates open natively; JS holds `open` briefly to animate closed */
+  .note-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .note-a > div { overflow: hidden; }
+  details[open] .note-a { grid-template-rows: 1fr; }
+  details.closing .note-a { grid-template-rows: 0fr; }
+  .note-a p { padding: 0 1.5rem 1.25rem 2.7rem; max-width: 62ch; }
+
+  @media (min-width: 900px) {
+    .notes-grid { flex-direction: row; gap: 5rem; align-items: flex-start; }
+    .notes-head { flex: 0 0 32%; position: sticky; top: calc(var(--nav-h) + 3rem); }
+    .notes-list { flex: 1; }
+    summary { padding-block: 1.45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .note-a { transition: none; } }
+</style>

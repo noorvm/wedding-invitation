@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Closing from '../../components/Closing.astro';
+import Card from '../../components/Card.astro';
+import { templates, occasions, featured, more } from '../../data/templates';
+import { SITE } from '../../data/site';
+import { wa } from '../../data/contact';
+
+const title = `Indian Wedding Invitation Templates: ${templates.length} Digital Designs | Invitation Studio`;
+const description = `Browse ${templates.length} digital invitation designs: Hindu, Muslim, Christian, Sikh, Kerala, Tamil, Bengali and Rajasthani weddings, Mehendi, Haldi and Sangeet, Griha Pravesh, Naamkaran and Diwali, plus birthdays, company events and weddings from other traditions. Every one opens as a live demo.`;
+
+const graph = [
+  {
+    '@type': 'CollectionPage', '@id': SITE + '/templates/#collection', url: SITE + '/templates/', name: 'The Invitation Studio collection',
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: templates.length,
+      itemListElement: templates.map((t, i) => ({
+        '@type': 'ListItem', position: i + 1, url: `${SITE}/templates/${t.slug}.html`, name: `${t.title} (${t.label})`,
+        image: `${SITE}/assets/cards/${t.slug}.webp`, description: t.blurb,
+      })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Invitation Studio', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Collection', item: SITE + '/templates/' },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path="/templates/" md="/templates/index.md" graph={graph} preload={`/assets/cards/${templates[0].slug}-sm.webp`}>
+  <Nav />
+  <main class="inner">
+  <section class="wrap top">
+    <h1 class="disp top-h">The collection</h1>
+    <div class="top-r">
+      <p class="lead">{featured.length} invitations for Indian weddings and every ceremony around them, and {more.length} more for birthdays, company events and other traditions. Each one is a working website. Open it on your phone and see.</p>
+      <div class="top-f">
+        <div class="chips" data-filter="grid" role="group" aria-label="Filter the designs by occasion">
+          <button class="chip" value="all" aria-pressed="true">All</button>
+          {occasions.filter((o) => !o.more).map((o) => <button class="chip" value={o.id} aria-pressed="false">{o.label}</button>)}
+          <button class="chip chip-more" value="more" aria-pressed="false">More +{more.length}</button>
+        </div>
+        <div class="chips more-chips" data-more-chips hidden role="group" aria-label="More occasions">
+          {occasions.filter((o) => o.more).map((o) => <button class="chip" value={o.id} data-more aria-pressed="false">{o.label}</button>)}
+        </div>
+        <p class="soft small" data-n aria-live="polite">{templates.length} designs</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Designs">
+    <div class="g" id="grid">
+      {[...featured, ...more].map((t, i) => <Card t={t} blurb eager={i < 2} delay={(i % 4) * 60} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" />)}
+    </div>
+  </section>
+
+  <section class="field own-f">
+    <div class="wrap own">
+      <h2 class="h" data-anim="rise">Not here yet? We will draw it.</h2>
+      <div class="own-r">
+        <p class="lead" data-anim="rise" style="--d:70ms">A tradition we have not designed for, a theme of your own, a company brand to match. Bespoke invitations start from a blank page and take three to five days.</p>
+        <a class="btn" data-anim="rise" style="--d:140ms" href={wa('Hi Invitation Studio, I would like a bespoke invitation design.')} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>Ask for a bespoke design</a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <Closing />
+</Base>
+
+<style>
+  .top { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4.5rem); display: grid; gap: 2rem; }
+  .top-h { font-size: var(--step-ask); letter-spacing: -0.035em; line-height: .86; margin-left: -.04em; }
+  .top-r { display: grid; gap: 1.75rem; }
+  .top-r .lead { max-width: 36ch; }
+  .top-f { display: flex; flex-direction: column; gap: .75rem; }
+  .more-chips { padding-left: .75rem; border-left: 2px solid var(--gold); }
+  .more-chips[hidden] { display: none; }
+  @media (min-width: 900px) {
+    .top-r { grid-template-columns: 5fr 7fr; align-items: end; gap: 2rem; }
+    .top-f { align-items: flex-end; }
+    .top-f .chips { justify-content: flex-end; }
+    .more-chips { padding-left: 0; border-left: 0; }
+  }
+
+  .g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; }
+  @media (min-width: 700px) { .g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4.5rem 1.5rem; } }
+  @media (min-width: 1100px) {
+    .g { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6rem 2rem; }
+    /* prints on a wall, not a spreadsheet: alternate columns hang lower */
+    .g { gap: 1.5rem 2rem; align-items: start; }
+    .g > :global(.card:nth-child(4n + 2)), .g > :global(.card:nth-child(4n + 4)) { margin-top: 4.5rem; }
+  }
+
+  .own-f { margin-top: var(--gap-sec); }
+  .own { padding-block: var(--gap-sec); display: grid; gap: 1.75rem; }
+  .own-r { display: grid; gap: 1.5rem; justify-items: start; }
+  .own-r .lead { max-width: 38ch; }
+  @media (min-width: 900px) { .own { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+</style>
