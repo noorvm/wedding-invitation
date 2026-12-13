@@ -1,0 +1,19 @@
+---
+const words = ['Mehendi', 'Haldi', 'Sangeet', 'Nikah', 'Vivah', 'Kalyanam', 'Anand Karaj', 'Biye', 'Holy Matrimony', 'Walima', 'Reception', 'Roka', 'Griha Pravesh', 'Naamkaran', 'Diwali'];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <div class="marquee-set">{words.map((w) => <><span class="serif">{w}</span><svg class="orn dot"><use href="#orn"/></svg></>)}</div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee { overflow: hidden; background: var(--maroon); color: var(--on-ink); padding-block: .85rem; }
+  .marquee-track { display: flex; width: max-content; animation: drift 46s linear infinite; }
+  .marquee-set { display: flex; align-items: center; gap: 1.2rem; padding-right: 1.2rem; font-size: clamp(1.35rem, 4.6vw, 2.1rem); line-height: 1; white-space: nowrap; }
+  .marquee-set span { font-style: italic; }
+  .dot { width: .55rem; height: .55rem; flex: 0 0 auto; color: var(--gold-2); opacity: .9; }
+  @media (min-width: 900px) { .marquee { padding-block: 1.1rem; } .marquee-set { gap: 2rem; padding-right: 2rem; } }
+</style>

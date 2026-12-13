@@ -1,0 +1,59 @@
+---
+/* Every invitation ends with an RSVP. So does this one. */
+import { wa } from '../data/contact';
+import Toran from './Toran.astro';
+---
+<section class="rsvp sec dark" id="rsvp">
+  <Toran />
+  <div class="frame" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>
+
+  <div class="wrap rsvp-in">
+    <svg class="orn rsvp-orn" data-anim="seal"><use href="#orn"/></svg>
+
+    <p class="kicker" data-anim="rise">RSVP</p>
+
+    <h2 class="disp d1 rsvp-h" data-anim="line">
+      <span class="ln"><span>Kindly reply</span></span>
+      <span class="ln"><span>with <em>your names.</em></span></span>
+    </h2>
+
+    <p class="rsvp-sub quiet" data-anim="rise" style="--d:100ms">
+      Tell us your names, the ceremonies and the dates. We will take it from there.
+    </p>
+
+    <a class="btn lg" data-anim="rise" style="--d:160ms" href={wa("Hi Invitation Studio, I'd like to create an invitation.")} target="_blank" rel="noopener" data-magnet>
+      <svg class="ic"><use href="#wa"/></svg><span>Message us on WhatsApp</span>
+    </a>
+
+    <p class="rsvp-tel" data-anim="rise" style="--d:220ms">
+      <a href="tel:+919645896622">+91 96458 96622</a>
+      <span class="quiet"> · English &amp; Malayalam</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .rsvp { position: relative; min-height: min(100svh, 46rem); display: flex; align-items: center; overflow: clip; background: radial-gradient(80% 60% at 50% 45%, var(--maroon-2), var(--maroon) 70%); }
+  .rsvp-in { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.1rem; width: 100%; }
+  .rsvp-orn { width: 1.5rem; height: 1.5rem; opacity: .85; margin-bottom: .3rem; margin-top: 2.5rem; }
+  .rsvp-h { max-width: 14ch; }
+  .rsvp-sub { max-width: 34ch; }
+  .rsvp .btn { margin-top: .8rem; width: 100%; max-width: 24rem; }
+  .rsvp-tel { font-size: .95rem; }
+  .rsvp-tel a { position: relative; border-bottom: 1px solid var(--on-ink-rule); padding-bottom: 1px; }
+  /* Inline, so vertical padding would drag the underline down with it. Grow the
+     hit area with an overlay instead — 44px tall, and the button above clears it. */
+  .rsvp-tel a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+
+  .frame { position: absolute; inset: clamp(.6rem, 2.5vw, 1.25rem); pointer-events: none; }
+  .frame i { position: absolute; background: var(--on-ink-rule); }
+  .frame .t, .frame .b { left: 0; right: 0; height: 1px; }
+  .frame .l, .frame .r { top: 0; bottom: 0; width: 1px; }
+  .frame .t { top: 0; } .frame .b { bottom: 0; } .frame .l { left: 0; } .frame .r { right: 0; }
+
+  @media (min-width: 900px) {
+    .rsvp-in { gap: 1.35rem; }
+    .rsvp .btn { width: auto; }
+    .rsvp-sub { font-size: 1.0625rem; }
+  }
+</style>

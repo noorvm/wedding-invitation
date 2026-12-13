@@ -1,0 +1,81 @@
+---
+import { wa } from '../data/contact';
+import { testimonials } from '../data/testimonials';
+const links: [string, string][] = [
+  ['/#collection', 'The collection'],
+  ['/templates/', 'All designs'],
+  ['/#week', 'Wedding week'],
+  ['/videos/', 'Videos'],
+  ['/#why', 'Why a link'],
+  ['/#order', 'How it works'],
+  ...(testimonials.length ? [['/#guestbook', 'Guestbook'] as [string, string]] : []),
+  ['/#packages', 'Packages'],
+  ['/#notes', 'Good to know'],
+];
+---
+<header class="nav" id="nav">
+  <div class="nav-in wrap">
+    <a class="brand" href="/#top" aria-label="Invitation Studio — top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#orn" /></svg>
+      <span class="brand-word serif">Invitation Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      {links.slice(0, 4).map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="btn nav-cta" href="/#rsvp"><span>RSVP</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-in wrap">
+    <nav class="menu-links" aria-label="Sections">
+      {links.map(([href, label], i) => (
+        <a href={href} style={`--i:${i}`}><span class="serif">{label}</span><i class="num">{String(i + 1).padStart(2, '0')}</i></a>
+      ))}
+    </nav>
+    <div class="menu-foot">
+      <a class="btn" href={wa("Hi Invitation Studio, I'd like to create an invitation.")} target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg><span>Message us</span></a>
+      <p class="quiet">+91 96458 96622 · English &amp; Malayalam</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 90; height: var(--nav-h); transition: transform .6s var(--ease), background .4s, box-shadow .4s; }
+  .nav.gone { transform: translateY(-100%); }
+  .nav.solid { background: color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); box-shadow: 0 1px 0 var(--rule); }
+  .nav-in { height: 100%; display: flex; align-items: center; gap: 1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; margin-right: auto; }
+  .brand-mark { width: 17px; height: 17px; color: var(--accent-ink); }
+  .brand-word { font-size: 1.05rem; white-space: nowrap; }
+  .nav-links, .nav-cta { display: none; }
+  .burger { width: 44px; height: 44px; margin-right: -10px; display: grid; place-content: center; gap: 6px; }
+  .burger span { display: block; width: 22px; height: 1.5px; background: currentColor; transition: transform .45s var(--ease); }
+  html.menu-open .burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  html.menu-open .burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  html.menu-open .brand-mark { color: var(--gold-2); }
+  html.menu-open .nav { color: var(--on-ink); background: transparent; box-shadow: none; backdrop-filter: none; }
+
+  .menu { position: fixed; inset: 0; z-index: 80; background: var(--maroon); color: var(--on-ink); clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease-io); visibility: hidden; }
+  html.menu-open .menu { clip-path: inset(0 0 0 0); visibility: visible; }
+  .menu-in { height: 100%; padding-top: calc(var(--nav-h) + 1.25rem); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .menu-links a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--on-ink-rule); font-size: clamp(1.6rem, 7vw, 2.5rem); line-height: 1.1; opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .menu-links a i { font-style: normal; font-size: .625rem; letter-spacing: .2em; color: var(--on-ink-70); font-family: var(--sans); }
+  html.menu-open .menu-links a { opacity: 1; transform: none; transition-delay: calc(.3s + var(--i) * .05s); }
+  .menu-foot { display: flex; flex-direction: column; gap: .9rem; opacity: 0; transition: opacity .5s .6s; }
+  .menu-foot .btn { --bg: var(--paper); --fg: var(--ink); --fill: var(--gold-2); width: 100%; }
+  .menu-foot .btn:hover { color: var(--ink); box-shadow: none; }
+  .menu-foot .quiet { color: var(--on-ink-70); font-size: .875rem; }
+  html.menu-open .menu-foot { opacity: 1; }
+
+  @media (min-width: 900px) {
+    .burger, .menu { display: none; }
+    .nav-links { display: flex; gap: 1.75rem; margin-right: 1.25rem; }
+    .nav-links a { position: relative; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; padding: .4rem 0; color: var(--ink-70); transition: color .3s; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta { display: inline-flex; min-height: 2.6rem; padding: 0 1.15rem; font-size: .7rem; }
+  }
+</style>

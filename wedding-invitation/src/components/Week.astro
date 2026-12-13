@@ -1,0 +1,86 @@
+---
+/* An Indian wedding is a week, not a day. Each ceremony gets its own page under
+   the same link — set out here as the days of a wedding, each one opening a
+   real design from the collection. */
+import { bySlug } from '../data/templates';
+import { wa } from '../data/contact';
+
+const days: [string, string, string, string][] = [
+  ['Day one · morning', 'Haldi', 'haldi_morning', 'Turmeric, marigolds and everyone in yellow.'],
+  ['Day one · evening', 'Mehendi', 'mehendi_raat', 'Henna, dholki and a long dinner.'],
+  ['Day two', 'Sangeet', 'sangeet_night', 'The family takes the stage.'],
+  ['Day three', 'The wedding', 'hindu_vivah', 'Pheras, Nikah, Kalyanam or Anand Karaj: your ceremony, your words.'],
+  ['Day four', 'Reception', 'royal_rajputana', 'Everyone you have ever met, in one hall.'],
+];
+const items = days.map(([when, name, slug, line]) => ({ when, name, line, t: bySlug(slug) }));
+---
+<section class="week sec" id="week">
+  <div class="wrap">
+    <header class="week-head">
+      <p class="kicker" data-anim="rise">The wedding week</p>
+      <h2 class="disp d2" data-anim="line">
+        <span class="ln"><span>Five ceremonies.</span></span>
+        <span class="ln"><span>One <em>link.</em></span></span>
+      </h2>
+      <p class="week-sub quiet" data-anim="rise" style="--d:100ms">
+        With the Signature package every event of the wedding gets a page of its own, with its own time,
+        venue, dress code and music, and each guest group sees the events it is invited to.
+      </p>
+    </header>
+  </div>
+
+  <ol class="week-rail" tabindex="0" aria-label="The events of a wedding week">
+    {items.map(({ when, name, line, t }, i) => (
+      <li class="day" data-anim="rise" style={`--d:${i * 70}ms`}>
+        <a href={`/templates/${t.slug}.html`} aria-label={`${name}: open the ${t.title} design`}>
+          <span class="day-arch" style={`--g:${t.ground}`}>
+            <img src={`/assets/cards/${t.slug}-sm.webp`} alt="" width="393" height="852" loading="lazy" decoding="async" />
+          </span>
+          <span class="day-when">{when}</span>
+          <span class="day-name serif">{name}</span>
+          <span class="day-line">{line}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  <div class="wrap week-foot" data-anim="rise">
+    <a class="lnk" href={wa("Hi Invitation Studio, I'd like invitations for every event of our wedding.")} target="_blank" rel="noopener">Plan the whole week with us <svg class="ic"><use href="#ne"/></svg></a>
+  </div>
+</section>
+
+<style>
+  .week { overflow: clip; }
+  .week-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.05rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .week-sub { max-width: 44ch; }
+
+  .week-rail {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 15rem); gap: 1.1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); padding-bottom: .5rem;
+    counter-reset: day;
+  }
+  .week-rail::-webkit-scrollbar { display: none; }
+  .week-rail:focus-visible { outline: 2px solid var(--sindoor); outline-offset: -4px; }
+  .day { scroll-snap-align: start; }
+  .day a { display: flex; flex-direction: column; gap: .35rem; transition: transform .4s var(--ease); }
+  @media (hover: hover) { .day a:hover { transform: translateY(-4px); } }
+
+  /* A mehrab-shaped window onto the design. */
+  .day-arch {
+    display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: .6rem;
+    border-radius: 50% 50% 10px 10px / 34% 34% 10px 10px; background: var(--g);
+    box-shadow: 0 0 0 1px var(--rule), 0 0 0 5px var(--paper-3), 0 0 0 6px color-mix(in srgb, var(--gold) 55%, transparent), 0 24px 40px -26px color-mix(in srgb, var(--maroon) 60%, transparent);
+  }
+  .day-arch img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s var(--ease); }
+  @media (hover: hover) { .day a:hover .day-arch img { transform: scale(1.05); } }
+  .day-when { font-size: .5625rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sindoor); font-weight: 500; margin-top: .35rem; }
+  .day-name { font-size: 1.75rem; line-height: 1.05; }
+  .day-line { font-size: .9rem; line-height: 1.45; color: var(--ink-70); max-width: 26ch; }
+
+  .week-foot { display: flex; justify-content: center; margin-top: 2.25rem; }
+
+  @media (min-width: 900px) {
+    .week-rail { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; overflow: visible; max-width: 1440px; margin-inline: auto; }
+  }
+</style>

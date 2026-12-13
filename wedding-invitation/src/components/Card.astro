@@ -1,0 +1,24 @@
+---
+import { occasions, type Template } from '../data/templates';
+interface Props { t: Template; sizes: string; blurb?: boolean; eager?: boolean; delay?: number; }
+const { t, sizes, blurb = false, eager = false, delay = 0 } = Astro.props;
+const img = `/assets/cards/${t.slug}`;
+const isMore = occasions.find((o) => o.id === t.occasion)?.more;
+---
+<a class="card" href={`/templates/${t.slug}.html`} data-occasion={t.occasion} data-more={isMore ? '' : undefined} data-anim="rise" style={`--d:${delay}ms`}>
+  <span class="screen" style={`--g:${t.ground}`}>
+    <img
+      src={`${img}-sm.webp`} srcset={`${img}-sm.webp 393w, ${img}.webp 786w`} sizes={sizes}
+      width="393" height="852" alt={`${t.title}, a ${t.label.toLowerCase()} invitation design`}
+      loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </span>
+  <span class="card-c">
+    <span class="card-t">{t.title}</span>
+    <span class="card-l" style="display:block">{t.label}</span>
+    {blurb && <span class="card-b">{t.blurb}</span>}
+  </span>
+</a>
+
+<style>
+  .card-b { display: block; margin-top: .6rem; font-size: 1rem; line-height: 1.45; color: var(--ink); max-width: 34ch; }
+</style>

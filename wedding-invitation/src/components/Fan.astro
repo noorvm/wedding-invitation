@@ -1,0 +1,207 @@
+---
+import { featured, more, occasions, upcoming } from '../data/templates';
+import { wa } from '../data/contact';
+import Card from './Card.astro';
+const moreGroups = occasions.filter((o) => o.more).map((o) => ({ ...o, items: more.filter((t) => t.occasion === o.id) }));
+---
+<section class="fan" id="collection">
+  <div class="fan-copy wrap">
+    <p class="kicker" data-anim="rise">The collection</p>
+    <h2 class="disp d2 fan-h" data-anim="line">
+      <span class="ln"><span>Made for every</span></span>
+      <span class="ln"><span><em>Indian</em> celebration.</span></span>
+    </h2>
+    <p class="fan-sub quiet" data-anim="rise" style="--d:80ms">{featured.length} designs for the Nikah, the Vivah, the Mehendi, the Haldi and every ceremony in between. Tap one to open the real website.</p>
+    <a class="btn lg fan-cta" data-anim="rise" style="--d:140ms" href={wa("Hi Invitation Studio, I'd like to choose a template.")} target="_blank" rel="noopener" data-magnet>
+      <span>Choose a design</span>
+    </a>
+    <p class="fan-more" data-anim="rise" style="--d:200ms">
+      <a class="lnk" href="/templates/">Browse by ceremony <svg class="ic"><use href="#ne"/></svg></a>
+      <a class="lnk" href="/videos/">Invitation videos <svg class="ic"><use href="#ne"/></svg></a>
+    </p>
+  </div>
+
+  <div class="fan-stage">
+    {/* motion.ts clones this set until the rail can wrap, so the scroll never
+        reaches an end. One set renders without JS. */}
+    <div class="fan-rail" id="fanRail" tabindex="0" role="region" aria-label="Invitation designs — scroll sideways">
+      {featured.map((t) => (
+        <a class="card" href={`/templates/${t.slug}.html`} aria-label={`${t.title} — open the live demo`}>
+          <span class="phone">
+            <span class="phone-screen">
+              <img src={`/assets/cards/${t.slug}.webp`} srcset={`/assets/cards/${t.slug}-sm.webp 393w, /assets/cards/${t.slug}.webp 786w`} sizes="200px" alt={`${t.title} invitation design`} width="786" height="1704" loading="lazy" decoding="async" />
+            </span>
+            <span class="phone-island" aria-hidden="true"></span>
+          </span>
+          <span class="card-cap"><b class="serif">{t.title}</b><i>{t.label}</i></span>
+        </a>
+      ))}
+      {/* No demo to open yet, so these are plain cards — not links. */}
+      {upcoming.map((u) => (
+        <div class="card soon">
+          <span class="phone">
+            <span class="phone-screen"><span class="soon-mark" aria-hidden="true">&#10022;</span></span>
+            <span class="phone-island" aria-hidden="true"></span>
+          </span>
+          <span class="card-cap"><b class="serif">{u.title}</b><i>Coming soon</i></span>
+        </div>
+      ))}
+    </div>
+    <button class="fan-nav prev" id="fanPrev" aria-label="Previous designs"><svg><use href="#arrow"/></svg></button>
+    <button class="fan-nav next" id="fanNext" aria-label="Next designs"><svg><use href="#arrow"/></svg></button>
+  </div>
+
+  {/* Birthdays, company events and other traditions: still here, one tap away. */}
+  <div class="more wrap">
+    <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="morePanel" data-anim="rise">
+      <span class="more-l"><b class="serif">More designs</b><i>{moreGroups.map((g) => g.label).join(' · ')}</i></span>
+      <span class="more-n num">+{more.length}</span>
+      <span class="more-i" aria-hidden="true"></span>
+    </button>
+    <div class="more-panel" id="morePanel" hidden>
+      {moreGroups.map((g) => (
+        <div class="more-grp">
+          <p class="kicker left">{g.label}</p>
+          <div class="more-g">
+            {g.items.map((t) => <Card t={t} sizes="(min-width: 900px) 15vw, 40vw" />)}
+          </div>
+        </div>
+      ))}
+      <a class="lnk more-all" href="/templates/#more">See them on the collection page <svg class="ic"><use href="#ne"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fan {
+    --cardw: clamp(168px, 47vw, 200px);
+    --arc-angle: 15; --arc-depth: 90; --arc-lift: 18;
+    /* Device chrome, not brand palette — a phone bezel is a physical object,
+       so these live here rather than in the global tokens. */
+    --phone-frame: #2b2b30;
+    --phone-edge: #6f6f78;
+    position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+    padding-block: calc(var(--nav-h) + 2rem) clamp(1.5rem, 4vw, 3rem); overflow: clip;
+  }
+  .fan-copy { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .85rem; position: relative; z-index: 3; pointer-events: none; }
+  .fan-copy > * { pointer-events: auto; }
+  .fan-h { font-size: clamp(2rem, 8.5vw, 4.25rem); }
+  .fan-sub { max-width: 32ch; font-size: .95rem; }
+  .fan-cta { margin-top: .25rem; }
+  .fan-more { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.75rem; margin-top: .35rem; }
+
+  /* The perspective belongs on the rail, not on the stage: the cards are the
+     rail's own children, so they each get their own vanishing point and no 3D
+     grouping is involved. It cannot sit on the stage with `preserve-3d` on the
+     rail — a scroll container is flattened, which silently threw --arc-depth
+     away and left the cards squashed by rotateY alone. Cards still run z:0 at
+     the centre to z:+depth at the edges; keep that range non-negative. */
+  .fan-stage { position: relative; z-index: 1; margin-top: 0; }
+  .fan-rail {
+    display: flex; align-items: flex-end; gap: clamp(.5rem, 1.4vw, 1rem);
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    padding-block: clamp(1rem, 3vw, 1.5rem) clamp(.5rem, 1.5vw, 1rem);
+    perspective: 1600px; perspective-origin: 50% 60%;
+    scrollbar-width: none; cursor: grab;
+  }
+  .fan-rail::-webkit-scrollbar { display: none; }
+  .fan-rail.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .fan-rail.drifting { scroll-snap-type: none; }
+  .fan-rail:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+
+  .card { flex: 0 0 var(--cardw); width: var(--cardw); scroll-snap-align: center; will-change: transform; }
+
+  /* iPhone Pro mockup: 393x852 screen inside a titanium band. Every dimension
+     is a share of the card width, so the whole device scales with --cardw.
+     The *screen* carries the aspect ratio and the band grows around it — put
+     393/852 on the frame instead and the bezel eats into it, leaving a screen
+     at 0.448 that crops the artwork and a phone too narrow to read as one. */
+  .phone {
+    display: block; position: relative;
+    padding: 2.6%; border-radius: 15.5%/7.36%;
+    background: linear-gradient(150deg, var(--phone-edge), var(--phone-frame) 22% 78%, var(--phone-edge));
+    box-shadow: 0 2px 6px rgba(16,16,20,.10), 0 16px 36px -16px rgba(16,16,20,.42);
+    transition: box-shadow .5s var(--ease);
+  }
+  .phone-screen {
+    display: grid; place-items: center; overflow: hidden; aspect-ratio: 393 / 852;
+    border-radius: 13.5%/6.23%; background: var(--paper-2);
+  }
+  .phone-screen img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* The Dynamic Island, at its real proportions: 125x37pt on a 393pt screen. */
+  .phone-island {
+    position: absolute; top: 2.5%; left: 50%; translate: -50% 0;
+    width: 30.2%; height: 4.27%; border-radius: 999px; background: #0a0a0c;
+  }
+  @media (hover: hover) { .card:hover .phone { box-shadow: 0 4px 10px rgba(16,16,20,.12), 0 26px 56px -18px rgba(16,16,20,.5); } }
+
+  .card-cap { display: flex; flex-direction: column; gap: .1rem; padding-top: .55rem; text-align: center; }
+  .card-cap b { font-weight: 400; font-size: 1rem; line-height: 1.15; }
+  .card-cap i { font-style: normal; font-size: .5625rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
+
+  /* Designs still being drawn: the same device, screen switched off. The screen
+     was pure white with a lone ornament, which beside three painted cards read
+     as an image that had failed to load — brighter, even, than the placeholder
+     a real card shows while its artwork loads. A dashed inset on the paper tone
+     says "not drawn yet", which is what it actually means. */
+  .soon .phone { box-shadow: 0 1px 4px rgba(16,16,20,.06), 0 10px 24px -14px rgba(16,16,20,.28); }
+  .soon .phone-screen::before {
+    content: ""; grid-area: 1 / 1; align-self: stretch; justify-self: stretch;
+    margin: 7% 6%; border: 1px dashed var(--rule); border-radius: 3px;
+  }
+  .soon-mark { grid-area: 1 / 1; font-size: 1.15rem; line-height: 1; color: var(--ink-55); }
+  .soon .card-cap b { color: var(--ink-55); }
+
+  .fan-nav { display: none; }
+
+  .more { position: relative; z-index: 3; margin-top: clamp(1.25rem, 3vw, 2rem); }
+  .more-btn {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; width: 100%; max-width: 40rem; margin-inline: auto;
+    padding: 1rem 1.25rem; border-radius: 1.25rem; text-align: left;
+    background: var(--paper-3); box-shadow: inset 0 0 0 1px var(--rule), 0 14px 30px -22px color-mix(in srgb, var(--maroon) 50%, transparent);
+    transition: box-shadow .4s var(--ease);
+  }
+  @media (hover: hover) { .more-btn:hover { box-shadow: inset 0 0 0 1px var(--gold), 0 18px 36px -22px color-mix(in srgb, var(--maroon) 55%, transparent); } }
+  .more-l { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+  .more-l b { font-size: 1.35rem; line-height: 1.1; }
+  .more-l i { white-space: normal; font-style: normal; font-size: .625rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-55); }
+  .more-n { font-family: var(--serif); font-size: 1.15rem; color: var(--sindoor); }
+  .more-i { position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--sindoor); }
+  .more-i::before, .more-i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--paper); translate: -50% -50%; transition: rotate .45s var(--ease); }
+  .more-i::after { rotate: 90deg; }
+  .more-btn[aria-expanded="true"] .more-i::after { rotate: 0deg; }
+
+  .more-panel[hidden] { display: none; }
+  .more-panel { display: flex; flex-direction: column; gap: 2rem; padding-top: 2rem; }
+  .more-grp { display: flex; flex-direction: column; gap: 1rem; }
+  .more-g {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 40%; gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .more-g::-webkit-scrollbar { display: none; }
+  .more-g > :global(.card) { scroll-snap-align: start; }
+  .more-g :global(.card-t) { font-size: 1.15rem; }
+  .more-all { align-self: center; }
+  @media (min-width: 900px) {
+    .more-g { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+  }
+
+  @media (min-width: 900px) {
+    .fan { --cardw: clamp(104px, 7.6vw, 122px); --arc-angle: 20; --arc-depth: 170; --arc-lift: 34; }
+    /* Wide screens get the arc back, so the lift needs room above the rail again. */
+    .fan-rail { scroll-snap-type: x proximity; padding-top: clamp(2.5rem, 5vw, 4rem); }
+    .fan-stage { margin-top: clamp(-1.5rem, -3vw, -3rem); }
+    .fan-nav {
+      display: grid; place-items: center; position: absolute; top: 52%; z-index: 4;
+      width: 2.9rem; height: 2.9rem; border-radius: 999px; background: var(--paper);
+      box-shadow: 0 2px 6px rgba(16,16,20,.08), 0 14px 30px -12px rgba(16,16,20,.3);
+      transition: transform .35s var(--ease), opacity .35s;
+    }
+    .fan-nav svg { width: 1.1rem; height: 1.1rem; }
+    .fan-nav.prev { left: var(--gutter); transform: scaleX(-1); }
+    .fan-nav.next { right: var(--gutter); }
+    .fan-nav:hover { transform: scale(1.06); }
+    .fan-nav.prev:hover { transform: scaleX(-1) scale(1.06); }
+  }
+</style>

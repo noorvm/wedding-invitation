@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Closing from '../../components/Closing.astro';
+import { reels } from '../../data/videos';
+import { SITE } from '../../data/site';
+import { wa } from '../../data/contact';
+
+const title = 'Invitation Videos for WhatsApp and Instagram | Invitation Studio';
+const description = 'Short vertical invitation videos for weddings, birthdays and company events, made to forward on WhatsApp and post as Instagram reels. Order one on its own or matched to your invitation website.';
+
+// Shot from the films themselves — see README → "Videos".
+const uploaded = '2026-11-18';
+const graph = [
+  ...reels.map((r) => ({
+    '@type': 'VideoObject', name: `${r.title}: sample ${r.style.toLowerCase()} invitation video`,
+    description: `A sample ${r.seconds}-second vertical invitation video in the ${r.title} design, with placeholder names.`,
+    thumbnailUrl: SITE + r.poster, contentUrl: SITE + r.src, uploadDate: uploaded, duration: `PT${r.seconds}S`,
+    publisher: { '@id': SITE + '/#studio' },
+  })),
+  {
+    '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Invitation Studio', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Videos', item: SITE + '/videos/' },
+    ],
+  },
+];
+
+const goesIn: [string, string][] = [
+  ['Your details', 'Names, the date, the time and the venue, set in the type and colours of the design you choose.'],
+  ['Your song', 'Send us the track you want and we cut the film to it.'],
+  ['Your photographs', 'Add your own pictures, or keep it to illustration and type.'],
+  ['Made vertical', 'Full-screen on a phone, sized for WhatsApp status and Instagram reels and stories.'],
+  ['A matching website', 'Order the film with an invitation website and the two share one look.'],
+  ['A file that is yours', 'You receive the video itself, to forward, post and keep.'],
+];
+const how: [string, string][] = [
+  ['Pick a look', 'Choose one of the films here or any design in the collection.'],
+  ['Send the details', 'Names, date, venue, photographs and your song, over WhatsApp.'],
+  ['Share it', 'We send the finished film back in the same chat, ready to forward.'],
+];
+---
+<Base title={title} description={description} path="/videos/" md="/videos/index.md" graph={graph} preload={reels[0]?.poster}>
+  <Nav />
+  <main class="inner">
+  <section class="wrap top">
+    <h1 class="disp top-h">Invitation videos</h1>
+    <div class="top-r">
+      <p class="lead">A short film of your invitation, made to be forwarded. It plays full-screen on a phone, in a chat or on a status, before anyone taps a link.</p>
+      <a class="btn" href={wa('Hi Invitation Studio, I would like to order an invitation video.')} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>Order a video</a>
+    </div>
+  </section>
+
+  <section class="reels-s" aria-labelledby="reelsH">
+    <div class="wrap reels-head">
+      <h2 class="h" id="reelsH">Six sample films</h2>
+      <p class="soft">Cut from our own designs with placeholder names. Tap one to play it.</p>
+    </div>
+    <ul class="wrap reels">
+      {reels.map((r, i) => (
+        <li class="reel" data-anim="rise" style={`--d:${(i % 3) * 70}ms`}>
+          <div class="reel-p">
+            <button data-reel={r.src} data-poster={r.poster} aria-label={`Play the ${r.title} sample video`}>
+              <img src={r.poster} width="540" height="960" alt={`${r.title} invitation video, first frame`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="reel-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </button>
+          </div>
+          <h3 class="card-t">{r.title}</h3>
+          <p class="card-l">{r.style} · {r.seconds} seconds</p>
+          <a class="lnk" href={wa(`Hi Invitation Studio, I would like an invitation video like "${r.title}".`)} target="_blank" rel="noopener">I want one like this <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec field goes">
+    <div class="wrap grid">
+      <h2 class="h in-h" data-anim="rise">What goes into a film</h2>
+      <dl class="in-l">
+        {goesIn.map(([t, d], i) => (
+          <div data-anim="rise" style={`--d:${(i % 2) * 70}ms`}>
+            <dt>{t}</dt>
+            <dd class="soft">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec wrap how">
+    <h2 class="h" data-anim="rise">Three messages, one film</h2>
+    <ol class="how-l">
+      {how.map(([t, d], i) => (
+        <li data-anim="rise" style={`--d:${i * 80}ms`}>
+          <h3 class="disp how-t">{t}</h3>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="how-a" data-anim="rise">
+      <a class="btn" href={wa('Hi Invitation Studio, I would like to order an invitation video.')} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>Order a video</a>
+      <a class="lnk" href="/templates/">Or choose a design first <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+  </section>
+  </main>
+  <Closing />
+</Base>
+
+<style>
+  .top { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(5rem, 9vw, 7rem); display: grid; gap: 2rem; }
+  .top-h { font-size: var(--step-vid); letter-spacing: -0.035em; line-height: .86; margin-left: -.04em; }
+  .top-r { display: grid; gap: 1.5rem; justify-items: start; }
+  .top-r .lead { max-width: 38ch; }
+  @media (min-width: 900px) { .top-r { grid-template-columns: 7fr 5fr; align-items: end; } .top-r .btn { justify-self: end; } }
+
+  .top { --step-vid: 15.2vw; }
+  @media (min-width: 900px) { .top { --step-vid: min(13.6vw, 212px); } }
+  .reels-head { display: grid; gap: .75rem; margin-bottom: 2.5rem; }
+  .reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; }
+  @media (min-width: 700px) { .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 1.5rem; } }
+  @media (min-width: 1200px) { .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .reel-p { aspect-ratio: 9 / 16; background: var(--surface); margin-bottom: .9rem; overflow: hidden; }
+  .reel-p button, .reel-p :global(video) { display: block; width: 100%; height: 100%; position: relative; }
+  .reel-p img, .reel-p :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .reel-play { position: absolute; left: .75rem; bottom: .75rem; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--ink); transition: transform .3s var(--ease); }
+  .reel-play svg { width: 1.4rem; height: 1.4rem; }
+  @media (hover: hover) { .reel-p button:hover .reel-play { transform: scale(1.08); } }
+  .reel .lnk { margin-top: .35rem; }
+  .goes { margin-top: var(--gap-sec); padding-block: var(--gap-sec); }
+  .in-h { grid-column: 1 / -1; margin-bottom: 2.5rem; }
+  .in-l { grid-column: 1 / -1; display: grid; gap: 2.25rem 2rem; margin: 0; }
+  @media (min-width: 600px) { .in-l { grid-template-columns: 1fr 1fr; } }
+  .in-l dt { font-size: var(--step-lead); font-weight: 500; line-height: 1.2; }
+  .in-l dd { margin-top: .4rem; max-width: 38ch; }
+  @media (min-width: 900px) {
+    .in-h { grid-column: 1 / span 4; margin: 0; }
+    .in-l { grid-column: 6 / -1; gap: 3.5rem 4rem; }
+  }
+
+  .how { padding-top: var(--gap-sec); }
+  .how-l { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  .how-t { font-size: var(--step-head); }
+  .how-l p { margin-top: .8rem; max-width: 30ch; }
+  .how-a { margin-top: 3.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  @media (min-width: 900px) { .how-l { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+</style>

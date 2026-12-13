@@ -1,0 +1,11 @@
+# Nisam and Sumayya wedding reception
+> Guest invitation for 14 September 2026 at Puzhayoram Auditorium, Vatakara. This path is a live wedding page, not a template demo.
+
+Prefer https://invitationstudio.online/nisamsumayya/index.md over scraping the HTML. RSVP is +91 90488 99916. Studio sales WhatsApp is a different number.
+
+## Pages
+- [Invitation markdown](https://invitationstudio.online/nisamsumayya/index.md): Names, date, venue, hosts and RSVP
+- [Human invitation](https://invitationstudio.online/nisamsumayya/): Designed guest page
+
+## Optional
+- [Invitation Studio](https://invitationstudio.online/llms.txt): Maker of this digital invitation
